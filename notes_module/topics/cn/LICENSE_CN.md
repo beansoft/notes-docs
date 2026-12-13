@@ -1,7 +1,7 @@
-# Notes 最终用户许可协议（“EULA”）
+# Notes 最终用户许可协议(EULA)
 ---------------------------------------------- ----
 
-**“开发者”** 是指Notes的作者：[BeanSoft](mailto:beansoft@126.com)，中国天津。
+**“开发者”** 是指Agent Code Notes的作者：[BeanSoft](mailto:beansoft@126.com)，中国天津。
 
 **“JetBrains”** 是指 JetBrains s.r.o. 其注册办事处位于 Na Hřebenech II 1718/10, Prague, 14000, Czech Republic，在布拉格市法院 C 部分的商业登记处注册，文件 86211，ID编号：265 02 275。
 
