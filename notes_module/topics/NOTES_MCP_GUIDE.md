@@ -1,4 +1,4 @@
-# Notes MCP Tools: User Guide
+# Notes MCP Tools
 
 How to work with your Code Notes from an AI agent: find, list, create, update and open notes, pin a note to the code under the caret, and ask questions that are answered from the content of your notes. Chinese version: `cn/NOTES_MCP_GUIDE_zh.md` (keep both in sync). The embedding server and the search index are described in depth in `NOTES_RAG_GUIDE.md`; this guide only summarises them.
 
