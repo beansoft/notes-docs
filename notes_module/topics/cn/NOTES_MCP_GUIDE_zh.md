@@ -11,15 +11,15 @@
 | 类别 | 工具 | 作用 | 插件版本 |
 |---|---|---|---|
 | 查找 | `search_code_notes_title` | 按标题或正文里的词语找笔记（大小写不敏感的子串匹配） | 2026.2.0 |
-| | `list_todo_notes` | 按最近修改列出待办笔记：未完成、已完成或全部 | 2026.3.1.1 |
-| | `list_folder_notes` | 按名称、路径或 id 列出某个目录下的笔记，可含子目录 | 2026.3.1.1 |
+| | `list_todo_notes` | 按最近修改列出待办笔记：未完成、已完成或全部 | 2026.3.2 |
+| | `list_folder_notes` | 按名称、路径或 id 列出某个目录下的笔记，可含子目录 | 2026.3.2 |
 | 写入 | `create_code_note` | 创建笔记：标题、正文、类型、目录、待办 | 2026.2.0 |
 | | `update_code_note_content` | 替换一条笔记的正文 | 2026.2.0 |
-| 显示 | `select_code_note` | 在笔记工具窗口里打开一条笔记：树中选中目录、列表中选中笔记、编辑器显示正文 | 2026.3.1.1 |
+| 显示 | `select_code_note` | 在笔记工具窗口里打开一条笔记：树中选中目录、列表中选中笔记、编辑器显示正文 | 2026.3.2 |
 | 代码 | `view_current_symbol` | 告诉助手光标所在的类、方法、函数或字段 | 2026.2.1 |
 | | `add_note_to_current_symbol` | 创建一条钉在该符号上的笔记，重命名、移动文件后依然跟随 | 2026.2.1 |
-| 提问 | `semantic_search_notes` | 按关键词和语义找出能回答问题的笔记片段 | 2026.3.1.1 |
-| | `reindex_notes` | 把检索索引更新到最新并报告状态 | 2026.3.1.1 |
+| 提问 | `semantic_search_notes` | 按关键词和语义找出能回答问题的笔记片段 | 2026.3.2 |
+| | `reindex_notes` | 把检索索引更新到最新并报告状态 | 2026.3.2 |
 
 对所有工具都成立的几点：
 
@@ -46,7 +46,7 @@
 
    或执行 `claude mcp add --transport http idea http://127.0.0.1:64342/stream`。其他客户端在各自的 MCP 设置里填同一个地址。
 
-3. **检查工具：** 在 Claude Code 里运行 `/mcp`，选中该 server，确认十个工具都在。完整名称是 `mcp__<server 名>__<工具名>`，这里就是 `mcp__idea__search_code_notes_title` 等。只看到三个或五个？说明插件版本低于 2026.3.1.1，升级后重启 IDE。
+3. **检查工具：** 在 Claude Code 里运行 `/mcp`，选中该 server，确认十个工具都在。完整名称是 `mcp__<server 名>__<工具名>`，这里就是 `mcp__idea__search_code_notes_title` 等。只看到三个或五个？说明插件版本低于 2026.3.2，升级后重启 IDE。
 4. **可选但推荐：安装 skill。** 仓库 <https://github.com/beansoft/code-notes-skill> 提供两个面向 Claude Code 和 Codex 的 skill（`code-notes` 与 `notes-semantic-search`），告诉助手什么时候用哪个工具、如何读结果、哪些事要先跟你确认。不装的话，在请求里点明工具或动作（"用笔记 MCP 工具列出我的待办"）。
 5. **可选：向量化服务**，用于按语义检索（第 7 节）。没有它 `semantic_search_notes` 仍可用，只做关键词检索。安装方法见 `NOTES_RAG_GUIDE_zh.md` 第 3、4 节。
 
@@ -238,7 +238,7 @@ When a question may be answered by my notes, call `semantic_search_notes` first 
 | 现象 | 原因与处理 |
 |---|---|
 | 客户端的工具列表里没有这些工具 | MCP Server 插件被禁用、IDE 没在运行，或客户端配置里的地址 / 端口不对。检查 **设置 → 工具 → MCP Server** 和 `/mcp`。 |
-| 只有 `search_code_notes_title`、`create_code_note`、`update_code_note_content` | 插件是 2026.2.0。有符号工具但没有列表、选中和检索工具：2026.2.1。升级到 2026.3.1.1 或更新版本并重启 IDE。 |
+| 只有 `search_code_notes_title`、`create_code_note`、`update_code_note_content` | 插件是 2026.2.0。有符号工具但没有列表、选中和检索工具：2026.2.1。升级到 2026.3.2 或更新版本并重启 IDE。 |
 | 助手去读笔记文件或数据库，而不调用工具 | 安装 skill（第 2 节第 4 步），或在请求里写明 "用笔记 MCP 工具"。 |
 | "AI note search is turned off" | **启用 AI 笔记检索** 没有勾选。勾上并应用，下一次检索会补上。期间 `search_code_notes_title` 照常可用。 |
 | 助手说只做了关键词检索 | 向量化服务没在运行，或地址、服务类型、模型不对。AI 笔记检索设置页的 **测试连接** 会说明是哪一项。请求失败后 30 秒内不会再次尝试连接服务。 |

@@ -11,15 +11,15 @@ The plugin adds ten tools to the IDE's own MCP server. An AI agent calls them on
 | Group | Tool | What it does | Since plugin |
 |---|---|---|---|
 | Find | `search_code_notes_title` | Finds notes by a word or phrase in the title or body (case-insensitive substring) | 2026.2.0 |
-| | `list_todo_notes` | Lists the TODO notes, newest first: open ones, done ones, or both | 2026.3.1.1 |
-| | `list_folder_notes` | Lists the notes of one folder, by name, path or id, with or without its subfolders | 2026.3.1.1 |
+| | `list_todo_notes` | Lists the TODO notes, newest first: open ones, done ones, or both | 2026.3.2 |
+| | `list_folder_notes` | Lists the notes of one folder, by name, path or id, with or without its subfolders | 2026.3.2 |
 | Write | `create_code_note` | Creates a note: title, body, type, folder, TODO | 2026.2.0 |
 | | `update_code_note_content` | Replaces the body of a note | 2026.2.0 |
-| Show | `select_code_note` | Opens a note in the notes tool window: folder in the tree, note in the list, body in the editor | 2026.3.1.1 |
+| Show | `select_code_note` | Opens a note in the notes tool window: folder in the tree, note in the list, body in the editor | 2026.3.2 |
 | Code | `view_current_symbol` | Tells the agent which class, method, function or field the caret is on | 2026.2.1 |
 | | `add_note_to_current_symbol` | Creates a note pinned to that symbol, so it follows renames and file moves | 2026.2.1 |
-| Ask | `semantic_search_notes` | Finds the passages of your notes that answer a question, by keywords and by meaning | 2026.3.1.1 |
-| | `reindex_notes` | Brings the search index up to date and reports its state | 2026.3.1.1 |
+| Ask | `semantic_search_notes` | Finds the passages of your notes that answer a question, by keywords and by meaning | 2026.3.2 |
+| | `reindex_notes` | Brings the search index up to date and reports its state | 2026.3.2 |
 
 Things that hold for all of them:
 
@@ -46,7 +46,7 @@ Things that hold for all of them:
 
    or run `claude mcp add --transport http idea http://127.0.0.1:64342/stream`. Other clients take the same address in their MCP settings.
 
-3. **Check the tools:** in Claude Code run `/mcp`, select the server, and look for the ten tools. Their full names are `mcp__<server name>__<tool>`, here `mcp__idea__search_code_notes_title` and so on. Only three or five of them present? The plugin is older than 2026.3.1.1; update it and restart the IDE.
+3. **Check the tools:** in Claude Code run `/mcp`, select the server, and look for the ten tools. Their full names are `mcp__<server name>__<tool>`, here `mcp__idea__search_code_notes_title` and so on. Only three or five of them present? The plugin is older than 2026.3.2; update it and restart the IDE.
 4. **Optional, recommended: install the skills.** The repository <https://github.com/beansoft/code-notes-skill> ships two skills for Claude Code and Codex (`code-notes` and `notes-semantic-search`) that tell the agent when to use which tool, how to read the results, and what to confirm with you first. Without them, name the tool or the action in your request ("list my TODO notes with the notes MCP tool").
 5. **Optional: an embedding server** for search by meaning (section 7). Without one, `semantic_search_notes` still works, by keywords only. Setup: `NOTES_RAG_GUIDE.md`, sections 3 and 4.
 
@@ -238,7 +238,7 @@ The second request is a forced rebuild: every note is embedded again, which take
 | Symptom | Cause and remedy |
 |---|---|
 | The tools are not in the client's list | The MCP Server plugin is disabled, the IDE is not running, or the address or port in the client configuration is wrong. Check **Settings → Tools → MCP Server** and `/mcp`. |
-| Only `search_code_notes_title`, `create_code_note` and `update_code_note_content` are there | Plugin 2026.2.0. With the symbol tools but without the list, select and search tools: 2026.2.1. Update to 2026.3.1.1 or newer and restart the IDE. |
+| Only `search_code_notes_title`, `create_code_note` and `update_code_note_content` are there | Plugin 2026.2.0. With the symbol tools but without the list, select and search tools: 2026.2.1. Update to 2026.3.2 or newer and restart the IDE. |
 | The agent reads note files or the database instead of calling a tool | Install the skills (section 2, step 4), or say "use the notes MCP tool" in the request. |
 | "AI note search is turned off" | **Enable AI note search** is unticked. Tick it and apply; the next search catches up. `search_code_notes_title` works meanwhile. |
 | The agent says it searched by keywords only | The embedding server is not running, or the address, server type or model is wrong. **Test Connection** on the AI Note Search page says which. After a failed request the server is asked again only after 30 seconds. |
