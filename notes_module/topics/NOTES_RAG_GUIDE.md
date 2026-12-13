@@ -1,6 +1,6 @@
 # AI Note Search
 
-How to let an AI assistant answer questions from your notes. Chinese version: `cn/NOTES_RAG_GUIDE_zh.md` (keep both in sync). Design and implementation notes: `NOTES_RAG_PLAN.md`; for the OpenAI-compatible embedding server (LM Studio and others): `NOTES_RAG_OPENAI_COMPAT.md`.
+How to let an AI agent answer questions from your notes. Chinese version: [](NOTES_RAG_GUIDE_zh.md).
 
 ## 1. What it does
 
