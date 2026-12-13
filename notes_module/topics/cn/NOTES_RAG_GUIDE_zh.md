@@ -1,6 +1,6 @@
 # AI 笔记检索
 
-如何让 AI 助手根据你的笔记回答问题。英文版见 `../NOTES_RAG_GUIDE.md`，两份需同步更新。设计与实现说明见 `NOTES_RAG_PLAN_zh.md`；OpenAI 兼容向量化服务（LM Studio 等）的方案见 `NOTES_RAG_OPENAI_COMPAT_zh.md`。
+如何让 AI 助手根据你的笔记回答问题。英文版见 [](NOTES_RAG_GUIDE.md).
 
 ## 1. 功能说明
 

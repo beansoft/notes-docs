@@ -1,6 +1,6 @@
 # 笔记 MCP 工具
 
-如何让 AI 助手操作你的 Code Notes 笔记：查找、列出、创建、更新、打开笔记，把笔记钉到光标所在的代码符号上，以及从笔记内容里找答案。英文版见 `../NOTES_MCP_GUIDE.md`，两份需同步更新。向量化服务和检索索引的详细说明在 `NOTES_RAG_GUIDE_zh.md`，本文只做概述。
+如何让 AI 助手操作你的 Code Notes 笔记：查找、列出、创建、更新、打开笔记，把笔记钉到光标所在的代码符号上，以及从笔记内容里找答案。英文版见 [](NOTES_MCP_GUIDE.md)，向量化服务和检索索引的详细说明在  [](NOTES_RAG_GUIDE_zh.md)，本文只做概述。
 
 示例以 Claude Code 为准。任何 MCP 客户端的用法都相同：Codex、Cursor、JetBrains AI Assistant 等。
 
